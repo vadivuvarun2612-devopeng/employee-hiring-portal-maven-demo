@@ -4,11 +4,11 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
-            steps {
-                buildApp()
-            }
-        }
+        stage('Docker Build') {
+    steps {
+        bat 'docker build -t employee-hiring-portal:v1 .'
+    }
+}
 
         stage('Test') {
             steps {
