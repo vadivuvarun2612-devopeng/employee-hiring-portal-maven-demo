@@ -1,25 +1,38 @@
-@Library('jenkins-shared-library-demo') _
-
 pipeline {
     agent any
 
-    stages {
-        stage('Docker Build') {
-    steps {
-        bat 'docker build -t employee-hiring-portal:v1 .'
+    tools {
+        maven 'Maven3'
     }
-}
 
-        stage('Test') {
+    stages {
+
+        stage('Checkout') {
             steps {
-                testApp()
+                echo 'Checking out source code...'
             }
         }
 
-        stage('Deploy') {
+        stage('Build') {
             steps {
-                deployApp()
+                bat 'mvn clean package'
             }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t employee-hiring-portal:v1 .'
+            }
+        }
+
+    }
+
+    post {
+        success {
+            echo 'Pipeline executed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
         }
     }
 }
